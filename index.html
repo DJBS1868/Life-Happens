@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#07070f" />
+  <title>Turbo Tiles — Arcade Rhythm Racer</title>
+  <meta name="description" content="Piano tiles meets street racing. Smash the glowing keys on the beat, keep your combo alive, and own the night." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2307070f'/%3E%3Crect x='12' y='10' width='18' height='44' rx='5' fill='%2321dfdb'/%3E%3Crect x='34' y='10' width='18' height='44' rx='5' fill='%23ff4d5f'/%3E%3Cpath d='M23 24l9 8-9 8M41 24l-9 8 9 8' fill='none' stroke='%2307070f' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="backdrop" aria-hidden="true">
+    <div class="bg-glow bg-glow-a"></div>
+    <div class="bg-glow bg-glow-b"></div>
+    <div class="bg-grid"></div>
+    <div class="bg-noise"></div>
+    <div class="bg-word">TURBO</div>
+  </div>
+
+  <div id="app" class="app is-idle">
+    <header class="topbar">
+      <a class="brand" href="#" id="brand-link" aria-label="Turbo Tiles home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 44 44" width="38" height="38">
+            <rect width="44" height="44" rx="11" fill="#121120"/>
+            <rect x="8" y="7" width="12" height="30" rx="3.5" fill="#21dfdb"/>
+            <rect x="24" y="7" width="12" height="30" rx="3.5" fill="#ff4d5f"/>
+            <path d="M15 16l5 6-5 6M29 16l-5 6 5 6" fill="none" stroke="#121120" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <span class="brand-text">TURBO<span>TILES</span></span>
+      </a>
+
+      <div class="topbar-mid" aria-hidden="true">
+        <span class="live-dot"></span>
+        <span>NIGHT SPRINT</span>
+        <span class="slash">/</span>
+        <span class="dim">RHYTHM GP — VOL. 01</span>
+      </div>
+
+      <div class="topbar-actions">
+        <button class="chip-btn" id="sound-btn" type="button" aria-label="Mute sound" aria-pressed="false">
+          <svg class="ico ico-sound-on" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>
+          <svg class="ico ico-sound-off" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="m16 9 5 6M21 9l-5 6"/></svg>
+          <span class="chip-label">SOUND ON</span>
+        </button>
+        <button class="icon-btn" id="help-btn" type="button" aria-label="How to play">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.2a2.5 2.5 0 1 1 3.8 2.1c-.9.6-1.4 1.1-1.4 2.2"/><circle cx="12" cy="17" r=".6" fill="currentColor"/></svg>
+        </button>
+        <button class="icon-btn" id="full-btn" type="button" aria-label="Toggle fullscreen">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="layout">
+      <!-- LEFT / EDITORIAL -->
+      <section class="panel left-panel" aria-label="Race briefing">
+        <p class="eyebrow"><span class="eyebrow-line"></span>ARCADE RHYTHM RACER</p>
+        <h1 class="hero-title">
+          <span>OWN THE</span>
+          <em>NIGHT<span class="dot">.</span></em>
+        </h1>
+        <p class="lede">Piano tiles meets street racing. Smash the glowing keys on the beat, chain your combo and leave the pack in the dust.</p>
+
+        <div class="hero-stats" aria-label="Your records">
+          <div class="stat">
+            <span class="stat-label">BEST SCORE</span>
+            <strong id="best-score">000,000</strong>
+          </div>
+          <div class="stat">
+            <span class="stat-label">TOP COMBO</span>
+            <strong id="best-combo">0</strong>
+          </div>
+          <div class="stat">
+            <span class="stat-label">RACES WON</span>
+            <strong id="races-won">0</strong>
+          </div>
+        </div>
+
+        <a class="cta-hero" id="hero-start" href="#" role="link">
+          <span class="cta-copy"><small>SPRINT 01 · 72 KEYS</small><span>START RACE</span></span>
+          <span class="cta-arrow" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </a>
+        <p class="hero-note">3 shields · 4 lanes · one shot at the record</p>
+
+        <div class="track-card">
+          <div class="track-card-top">
+            <span class="tag tag-coral">TONIGHT'S SPRINT</span>
+            <span class="track-length">NIGHT MILE · 0.5 KM</span>
+          </div>
+          <div class="track-wave" aria-hidden="true">
+            <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+          </div>
+          <div class="track-meta">
+            <span><b>120 → 152</b> BPM</span>
+            <span><b>9</b> HEAT LEVELS</span>
+            <span><b>~32s</b> RUN TIME</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- CENTER / GAME -->
+      <section class="stage-wrap" aria-label="Turbo Tiles game">
+        <div class="stage" id="stage" data-state="idle">
+          <canvas id="game" aria-label="Turbo Tiles game canvas. Tap the lane of each glowing key when it crosses the strike line."></canvas>
+
+          <!-- IN-GAME HUD -->
+          <div class="hud" id="hud">
+            <div class="hud-left">
+              <div class="hud-label">SCORE</div>
+              <div class="hud-score" id="hud-score">000000</div>
+              <div class="combo-pill" id="combo-pill" aria-live="polite"><span class="combo-x">x</span><span id="combo-value">0</span><span class="combo-word">COMBO</span></div>
+            </div>
+            <div class="hud-mid">
+              <div class="race-row"><span class="race-name">NIGHT MILE</span><span class="race-pct" id="race-pct">0%</span></div>
+              <div class="race-bar" aria-hidden="true">
+                <div class="race-fill" id="race-fill"></div>
+                <div class="race-marker rival" id="rival-marker" title="Viper"></div>
+                <div class="race-marker you" id="you-marker" title="You"></div>
+              </div>
+              <div class="race-legend"><span class="you-key">YOU</span><span class="sep">/</span><span class="rival-key">VIPER</span></div>
+            </div>
+            <div class="hud-right">
+              <div class="hud-label">SHIELDS</div>
+              <div class="shields" id="shields" aria-label="3 shields left">
+                <span class="shield"></span><span class="shield"></span><span class="shield"></span>
+              </div>
+              <div class="hud-btns">
+                <button class="hud-btn" id="mute-hud-btn" type="button" aria-label="Mute sound">
+                  <svg class="ico ico-sound-on" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>
+                  <svg class="ico ico-sound-off" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="m16 9 5 6M21 9l-5 6"/></svg>
+                </button>
+                <button class="hud-btn" id="pause-btn" type="button" aria-label="Pause game">
+                  <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1.2"/><rect x="14" y="5" width="4" height="14" rx="1.2"/></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="countdown" id="countdown" aria-hidden="true">3</div>
+
+          <!-- LANDING -->
+          <div class="overlay landing" id="landing">
+            <div class="landing-top">
+              <span class="pill"><i></i>LIVE SYNTH SOUNDTRACK</span>
+              <span class="pill pill-dim">BEST <b id="landing-best">000,000</b></span>
+            </div>
+            <div class="landing-body">
+              <p class="landing-kicker">SPRINT 01 — NIGHT MILE</p>
+              <h2>DROP IT.<br /><em>SMASH IT.</em></h2>
+              <p class="landing-copy">Hit the glowing key the instant it crosses the line. Tap the lane or use <b>D F J K</b>.</p>
+              <button class="cta-stage" id="start-btn" type="button" aria-label="Start Game">
+                <span class="cta-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M8 5.5v13l11-6.5-11-6.5Z"/></svg></span>
+                <span class="cta-stage-text">START RACE</span>
+                <span class="cta-stage-meta">ENTER ↵</span>
+              </button>
+              <div class="landing-keys" aria-hidden="true">
+                <span><kbd>D</kbd><kbd>F</kbd><kbd>J</kbd><kbd>K</kbd></span>
+                <span class="or">or just tap the lane</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- PAUSE -->
+          <div class="overlay modal pause-modal" id="pause-overlay" hidden>
+            <div class="modal-card">
+              <p class="modal-kicker">TAKE A BREATHER</p>
+              <h2>PAUSED</h2>
+              <p class="modal-copy">The pack is holding still. Your combo is safe.</p>
+              <div class="modal-actions">
+                <button class="btn-primary" id="resume-btn" type="button">RESUME</button>
+                <button class="btn-ghost" id="restart-from-pause" type="button">RESTART</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- RESULTS -->
+          <div class="overlay modal" id="result-overlay" hidden>
+            <div class="modal-card result-card">
+              <p class="modal-kicker" id="result-kicker">RACE COMPLETE</p>
+              <h2 id="result-title">1ST PLACE</h2>
+              <div class="result-hero">
+                <div class="rank-badge" id="rank-badge"><span id="rank-letter">S</span><small>RANK</small></div>
+                <div class="result-score-wrap">
+                  <span class="result-score-label">FINAL SCORE</span>
+                  <strong id="result-score">0</strong>
+                  <span class="new-best" id="new-best" hidden>★ NEW PERSONAL BEST</span>
+                </div>
+              </div>
+              <div class="result-grid">
+                <div><span>MAX COMBO</span><b id="result-combo">0</b></div>
+                <div><span>ACCURACY</span><b id="result-acc">0%</b></div>
+                <div><span>PERFECT</span><b id="result-perfect">0</b></div>
+                <div><span>SHIELDS</span><b id="result-shields">0</b></div>
+              </div>
+              <div class="modal-actions">
+                <button class="btn-primary" id="again-btn" type="button">RACE AGAIN</button>
+                <button class="btn-ghost" id="home-btn" type="button">PIT LANE</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="stage-under">
+          <span><i class="key-dot dot-a"></i>ON THE BEAT</span>
+          <span class="under-mid">TURBO TILES © NIGHT RUN</span>
+          <span>HEADPHONES RECOMMENDED</span>
+        </div>
+      </section>
+
+      <!-- RIGHT / TELEMETRY -->
+      <aside class="panel right-panel" aria-label="Live race telemetry">
+        <section class="card telemetry">
+          <div class="card-head">
+            <span class="card-title">LIVE TELEMETRY</span>
+            <span class="live-flag"><i></i>STANDBY</span>
+          </div>
+          <div class="speed-row">
+            <div class="speed-num" id="speed-num">000</div>
+            <div class="speed-unit"><span>KM/H</span><small id="gear-label">N</small></div>
+          </div>
+          <div class="telemetry-meta">
+            <div><span>HEAT</span><b id="bpm-label">120 BPM</b></div>
+            <div><span>NITRO</span><b id="nitro-label">0%</b></div>
+          </div>
+          <div class="nitro-bar"><span id="nitro-fill"></span></div>
+        </section>
+
+        <section class="card standings">
+          <div class="card-head">
+            <span class="card-title">THE GRID</span>
+            <span class="card-meta">LIVE ORDER</span>
+          </div>
+          <div class="rival-list" id="rival-list">
+            <div class="rival" data-id="you">
+              <span class="rival-pos">1</span>
+              <span class="rival-chip chip-you">YOU</span>
+              <div class="rival-info"><div class="rival-line"><b>YOU</b><span>0.00 KM</span></div><div class="rival-bar"><i></i></div></div>
+            </div>
+            <div class="rival" data-id="viper">
+              <span class="rival-pos">2</span>
+              <span class="rival-chip chip-coral">V</span>
+              <div class="rival-info"><div class="rival-line"><b>VIPER</b><span>0.00 KM</span></div><div class="rival-bar"><i></i></div></div>
+            </div>
+            <div class="rival" data-id="nyx">
+              <span class="rival-pos">3</span>
+              <span class="rival-chip chip-violet">N</span>
+              <div class="rival-info"><div class="rival-line"><b>NYX</b><span>0.00 KM</span></div><div class="rival-bar"><i></i></div></div>
+            </div>
+            <div class="rival" data-id="bolt">
+              <span class="rival-pos">4</span>
+              <span class="rival-chip chip-amber">B</span>
+              <div class="rival-info"><div class="rival-line"><b>BOLT</b><span>0.00 KM</span></div><div class="rival-bar"><i></i></div></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="card how">
+          <div class="card-head">
+            <span class="card-title">HOW TO WIN</span>
+            <span class="card-meta">3 STEPS</span>
+          </div>
+          <ol class="steps">
+            <li><span class="step-n">01</span><p><b>Hit the key.</b> Tap its lane as it crosses the strike line.</p></li>
+            <li><span class="step-n">02</span><p><b>Stack the combo.</b> Perfect hits fill your nitro and push top speed.</p></li>
+            <li><span class="step-n">03</span><p><b>Protect shields.</b> A miss breaks your combo and costs one of three shields.</p></li>
+          </ol>
+        </section>
+      </aside>
+    </main>
+  </div>
+
+  <!-- HELP MODAL -->
+  <div class="help-modal" id="help-modal" hidden>
+    <div class="help-backdrop" data-close-help></div>
+    <div class="help-card" role="dialog" aria-modal="true" aria-labelledby="help-title">
+      <button class="help-close" type="button" aria-label="Close how to play" data-close-help>×</button>
+      <p class="modal-kicker">PIT WALL BRIEFING</p>
+      <h2 id="help-title">HOW TO RACE</h2>
+      <div class="help-cols">
+        <div class="help-step"><span>01</span><h3>TAP ON THE BEAT</h3><p>Colored keys slide down four lanes. When a key crosses the glowing strike line, press its lane — or tap the key itself.</p></div>
+        <div class="help-step"><span>02</span><h3>USE YOUR KEYS</h3><p><kbd>D</kbd><kbd>F</kbd><kbd>J</kbd><kbd>K</kbd> for lanes 1–4. You can also use <kbd>1</kbd><kbd>2</kbd><kbd>3</kbd><kbd>4</kbd>. Press <kbd>P</kbd> or <kbd>Esc</kbd> to pause, <kbd>M</kbd> to mute.</p></div>
+        <div class="help-step"><span>03</span><h3>KEEP IT CLEAN</h3><p>Perfect hits build your multiplier and nitro. A missed key or an empty-lane tap costs a shield. Lose all three and you're wrecked.</p></div>
+        <div class="help-step"><span>04</span><h3>BEAT THE PACK</h3><p>Finish the sprint ahead of Viper to take 1st place. Cleaner timing and fewer misses push your rank higher — chase the S.</p></div>
+      </div>
+      <div class="help-foot">
+        <span class="help-tip">TIP: <b>PERFECT</b> window is tight. Watch the glowing brackets, not your fingers.</span>
+        <button class="btn-primary" type="button" data-close-help>GOT IT</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="audio.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
